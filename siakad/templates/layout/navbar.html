@@ -1,0 +1,153 @@
+{% load static %}
+
+<!-- style -->
+{% block style %}
+<style>
+  .active-nav-link {
+    color: #039f18; /* Warna hijau khas Anda */
+    border-bottom-width: 2px;
+    border-color: #039f18;
+  }
+</style>
+{% endblock style %}
+
+<nav id="main-nav" class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50 transition-all duration-300">
+  <!-- Top Mini Navbar -->
+  <div class="bg-[#039f18] py-1 px-4 shadow-sm hidden md:block">
+    <div class="max-w-7xl mx-auto flex justify-end items-center space-x-4 text-sm text-white">
+      <a href="https://www.instagram.com/tkitibadurrohman_tasikmalaya" target="_blank" class="hover:text-gray-300">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com/@ibadurrohmanchannel2032" target="_blank" class="hover:text-gray-300">
+        <i class="fab fa-youtube"></i>
+      </a>
+      <a href="https://ibadurrohman.sch.id/" target="_blank" class="hover:text-gray-300">
+        <i class="fas fa-globe"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Desktop Menu -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <a href="{% url 'dashboard' %}" class="flex-shrink-0 flex items-center">
+        <img src="{% static 'images/ibadurrohman_logo.png' %}" alt="Logo TKIT Ibadurrohman" class="h-14 w-auto" />
+        <span class="text-[#039f18] text-xl font-bold ml-3">TKIT Ibadurrohman</span>
+      </a>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#profil" class="nav-link text-gray-600 hover:text-[#039f18] font-medium transition-colors pb-1">Tentang Kami</a>
+        <a href="#pengumuman" class="nav-link text-gray-600 hover:text-[#039f18] font-medium transition-colors pb-1">Pengumuman</a>
+        <a href="#kegiatan" class="nav-link text-gray-600 hover:text-[#039f18] font-medium transition-colors pb-1">Galeri</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="{% url 'akses' %}" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#039f18] rounded-full hover:bg-[#027a14] transition-colors shadow-sm">
+          <i class="fas fa-door-open mr-2"></i>
+          Akses Sistem
+        </a>
+
+        <div class="md:hidden">
+          <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-[#039f18] hover:bg-[#039f18] hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+            <span class="sr-only">Buka menu utama</span>
+            <i id="menu-icon" class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+    <div class="px-2 pt-2 pb-3 space-y-1">
+      <a href="#profil" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#039f18]">Tentang Kami</a>
+      <a href="#pengumuman" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#039f18]">Pengumuman</a>
+      <a href="#kegiatan" class="nav-link-mobile block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#039f18]">Galeri</a>
+    </div>
+    <div class="px-4 pb-4">
+      <a href="{% url 'akses' %}" class="block w-full text-center px-5 py-2.5 text-sm font-semibold text-white bg-[#039f18] rounded-full hover:bg-[#027a14] transition-colors shadow-sm">
+        <i class="fas fa-door-open mr-2"></i>
+        Akses Sistem
+      </a>
+    </div>
+  </div>
+</nav>
+
+{% block script %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+
+    // 1. FUNGSI UNTUK BUKA/TUTUP MENU MOBILE
+    mobileMenuButton.addEventListener("click", () => {
+      const isExpanded = mobileMenuButton.getAttribute("aria-expanded") === "true";
+      mobileMenuButton.setAttribute("aria-expanded", !isExpanded);
+      mobileMenu.classList.toggle("hidden");
+
+      // Ganti ikon hamburger menjadi silang (close)
+      if (mobileMenu.classList.contains("hidden")) {
+        menuIcon.classList.remove("fa-times");
+        menuIcon.classList.add("fa-bars");
+      } else {
+        menuIcon.classList.remove("fa-bars");
+        menuIcon.classList.add("fa-times");
+      }
+    });
+
+    // 2. FUNGSI SMOOTH SCROLL & TUTUP MENU MOBILE SETELAH KLIK LINK
+    const navLinks = document.querySelectorAll(".nav-link, .nav-link-mobile");
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", function (e) {
+        // Cek jika link adalah anchor (#)
+        if (this.hash !== "") {
+          e.preventDefault();
+          const hash = this.hash;
+          const targetElement = document.querySelector(hash);
+
+          if (targetElement) {
+            // Smooth scroll ke elemen tujuan
+            targetElement.scrollIntoView({
+              behavior: "smooth",
+            });
+
+            // Jika di mobile, tutup menu setelah klik
+            if (!mobileMenu.classList.contains("hidden")) {
+              mobileMenu.classList.add("hidden");
+              menuIcon.classList.remove("fa-times");
+              menuIcon.classList.add("fa-bars");
+            }
+          }
+        }
+      });
+    });
+
+    // 3. (BONUS) FUNGSI MEMBERI TANDA PADA LINK AKTIF SAAT SCROLL
+    const sections = document.querySelectorAll("section[id]"); // Pastikan section di body punya id
+    const mainNav = document.getElementById("main-nav");
+
+    function activateLinkOnScroll() {
+      let scrollY = window.pageYOffset;
+
+      sections.forEach((current) => {
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - mainNav.offsetHeight - 50;
+        const sectionId = current.getAttribute("id");
+        const link = document.querySelector(`.nav-link[href*="${sectionId}"]`);
+
+        if (link) {
+          if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            document.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("active-nav-link"));
+            link.classList.add("active-nav-link");
+          } else {
+            link.classList.remove("active-nav-link");
+          }
+        }
+      });
+    }
+
+    window.addEventListener("scroll", activateLinkOnScroll);
+  });
+</script>
+{% endblock script %}

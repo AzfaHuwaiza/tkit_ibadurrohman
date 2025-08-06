@@ -1,0 +1,107 @@
+{% extends 'layout/main.html' %} {% load static %}
+
+<!-- title -->
+{% block title %} {% if form.instance.pk %} Ubah Data Siswa {% else %} Tambah Data Siswa {% endif %} {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-2xl w-full bg-white p-8 md:p-10 rounded-2xl shadow-2xl space-y-6 transform transition-all hover:scale-[1.01]">
+    <div class="relative text-center">
+      <a href="{% url 'data_siswa' %}" class="absolute -ml-3 left-0 rounded-full text-gray-400 hover:text-[#039f18] transition-all duration-200">
+        <span class="sr-only">Kembali</span>
+        <i class="fas fa-arrow-left text-2xl"></i>
+      </a>
+      {% if form.instance.pk %}
+      <h2 class="text-3xl md:text-4xl font-bold text-[#039f18] mb-1 tracking-tight">Ubah Data Siswa</h2>
+      <p class="text-gray-500 text-base">Anda sedang mengubah data untuk <span class="font-semibold text-gray-800">{{ form.instance.nama_lengkap }}</span>.</p>
+      {% else %}
+      <h2 class="text-3xl md:text-4xl font-bold text-[#039f18] mb-1 tracking-tight">Tambah Data Siswa</h2>
+      <p class="text-gray-500 text-base">Masukkan data siswa baru untuk <span class="font-semibold text-[#039f18]">TKIT Ibadurrohman</span>.</p>
+      {% endif %}
+    </div>
+
+    {% if messages or form.non_field_errors %}
+    <div class="space-y-3">
+      {% for message in messages %}
+      <div
+        class="rounded-lg px-4 py-3 text-sm font-medium {% if message.tags == 'success' %} bg-green-500/20 text-green-700 {% elif message.tags == 'error' %} bg-red-500/20 text-red-700 {% elif message.tags == 'warning' %} bg-yellow-500/20 text-yellow-700 {% else %} bg-slate-700 text-white {% endif %}"
+      >
+        {{ message }}
+      </div>
+      {% endfor %} {% for error in form.non_field_errors %}
+      <div class="flex items-center bg-red-50 text-red-700 border border-red-200 px-4 py-3 rounded-lg text-sm">
+        <i class="fas fa-exclamation-circle mr-3"></i>
+        <span>{{ error }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" id="addSiswaForm" class="space-y-5">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {% for field in form %}
+        <div>
+          <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ field.label }}</label>
+          <div class="relative mt-1">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              {% if field.name == 'nis' or field.name == 'nisn' %}
+              <i class="fas fa-id-card text-gray-400"></i>
+              {% elif field.name == 'nama_lengkap' %}
+              <i class="fas fa-user text-gray-400"></i>
+              {% elif field.name == 'tempat_lahir' %}
+              <i class="fas fa-map-marker-alt text-gray-400"></i>
+              {% elif field.name == 'tanggal_lahir' or field.name == 'tanggal_masuk' %}
+              <i class="fas fa-calendar text-gray-400"></i>
+              {% elif field.name == 'nama_orang_tua' %}
+              <i class="fas fa-user-friends text-gray-400"></i>
+              {% elif field.name == 'alamat' %}
+              <i class="fas fa-home text-gray-400"></i>
+              {% elif field.name == 'no_hp_ortu' %}
+              <i class="fas fa-phone-alt text-gray-400"></i>
+              {% elif field.name == 'kelas' %}
+              <i class="fas fa-school text-gray-400"></i>
+              {% elif field.name == 'foto' %}
+              <i class="fas fa-image text-gray-400"></i>
+              {% elif field.name == 'status' %}
+              <i class="fas fa-toggle-on text-gray-400"></i>
+              {% endif %}
+            </div>
+            {{ field }}
+          </div>
+          {% for error in field.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          id="submitBtnSiswa"
+          class="mt-4 relative w-full flex justify-center items-center py-3 px-5 bg-[#039f18] hover:bg-[#027a14] text-white font-semibold rounded-lg shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-[#039f18]/50 transition-all duration-300 ease-in-out group"
+        >
+          <i class="fas fa-user-plus mr-2 text-lg transform group-hover:scale-110 transition-transform"></i>
+          <span>{% if form.instance.pk %}Simpan Perubahan{% else %}Tambah Siswa{% endif %}</span>
+          <svg id="loadingSpinnerSiswa" class="hidden animate-spin ml-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById("addSiswaForm").addEventListener("submit", function () {
+    const btn = document.getElementById("submitBtnSiswa");
+    const spinner = document.getElementById("loadingSpinnerSiswa");
+    btn.disabled = true;
+    spinner.classList.remove("hidden");
+    btn.querySelector("span").textContent = "Menyimpan...";
+  });
+</script>
+
+{% endblock content %}

@@ -1,0 +1,115 @@
+{% extends 'layout/main.html' %} {% load static %} {% block title %} Ubah Profil Saya {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<div class="bg-gray-50/50">
+  <form method="post" enctype="multipart/form-data" id="editProfileForm">
+    {% csrf_token %}
+    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-xl shadow-md p-6 text-center sticky top-24">
+            <h2 class="mt-4 text-lg font-bold text-gray-900">{{ user.get_full_name|default:user.username }}</h2>
+            <p class="text-sm text-gray-500">@{{ user.username }}</p>
+            <p class="mt-4 text-xs text-gray-500">Ubah data Anda pada form di sebelah kanan. Klik 'Simpan Perubahan' jika sudah selesai.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <div class="bg-white rounded-xl shadow-md">
+            <div class="px-6 py-4 border-b border-gray-200">
+              <h3 class="text-lg font-semibold text-gray-900">Ubah Data Profil</h3>
+            </div>
+
+            <div class="p-6">
+              {% if messages or form_user.non_field_errors or form_ortu.non_field_errors %}
+              <div class="space-y-3 mb-6"></div>
+              {% endif %}
+
+              <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                {# Loop for form_user fields #} {% for field in form_user %}
+                <div class="sm:col-span-3">
+                  <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ field.label }}</label>
+                  <div class="mt-1 relative rounded-md shadow-sm">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      {% if field.name == 'full_name' %}<i class="fas fa-user text-gray-400"></i> {% elif field.name == 'username' %}<i class="fas fa-at text-gray-400"></i> {% elif field.name == 'email' %}<i
+                        class="fas fa-envelope text-gray-400"
+                      ></i>
+                      {% elif 'password' in field.name %}<i class="fas fa-lock text-gray-400"></i>
+                      {% endif %}
+                    </div>
+                    {{ field }} {% if 'password' in field.name %}
+                    <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-[#039f18]" data-password-toggle>
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    {% endif %}
+                  </div>
+                  {% for error in field.errors %}
+                  <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                  {% endfor %}
+                </div>
+                {% endfor %} {# Loop for form_ortu fields #} {% for field in form_ortu %}
+                <div class="sm:col-span-3">
+                  <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ field.label }}</label>
+                  <div class="mt-1 relative rounded-md shadow-sm">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      {% if field.name == 'nomor_hp' %}<i class="fas fa-phone text-gray-400"></i> {% elif field.name == 'alamat' %}<i class="fas fa-map-marked-alt text-gray-400"></i>
+                      {% endif %}
+                    </div>
+                    {{ field }}
+                  </div>
+                  {% for error in field.errors %}
+                  <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+                  {% endfor %}
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="bg-gray-50 px-6 py-4 rounded-b-xl flex items-center justify-end gap-x-4">
+              <a href="{% url 'my_profile' %}" class="text-sm font-semibold text-gray-600 hover:text-gray-900">Batal</a>
+              <button type="submit" id="submitBtnOrtu" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#039f18] rounded-full hover:bg-[#027a14] transition-colors shadow-sm">
+                <span id="submitText">Simpan Perubahan</span>
+                <svg id="loadingSpinnerOrtu" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </form>
+</div>
+{% endblock %} {% block script %}
+<script>
+  // Script untuk loading spinner
+  document.getElementById("editProfileForm").addEventListener("submit", function () {
+    const btn = document.getElementById("submitBtnOrtu");
+    const spinner = document.getElementById("loadingSpinnerOrtu");
+    const btnText = document.getElementById("submitText");
+    btn.disabled = true;
+    spinner.classList.remove("hidden");
+    if (btnText) {
+      btnText.textContent = "Menyimpan...";
+    }
+  });
+
+  // Script untuk toggle password (sudah sesuai dengan struktur Anda)
+  const toggleButtons = document.querySelectorAll("[data-password-toggle]");
+  toggleButtons.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const input = this.closest(".relative").querySelector("input");
+      const icon = this.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    });
+  });
+</script>
+{% endblock script %}

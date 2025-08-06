@@ -1,0 +1,80 @@
+{% extends 'layout/main.html' %} {% block title %} Pengumuman {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<header class="bg-white shadow-sm border-b border-gray-200">
+  <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8 grid grid-cols-7 items-center">
+    <!-- KIRI: Tombol Kembali -->
+    <a href="javascript:history.back()" class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors">
+      <i class="fas fa-arrow-left"></i>
+      <span class="hidden md:inline text-sm font-medium">Kembali</span>
+    </a>
+
+    <!-- TENGAH: Judul -->
+    <h1 class="col-span-5 text-xl md:text-2xl font-bold text-gray-900 text-center">Pengumuman</h1>
+
+    <!-- KANAN: Dummy spacer untuk keseimbangan -->
+    <div>
+      {% if user.is_superuser %}
+      <a href="{% url 'tambah_pengumuman' %}" class="inline-flex items-center justify-center w-10 h-10 sm:w-auto sm:px-4 sm:py-2 text-sm font-semibold text-white bg-[#039f18] rounded-full hover:bg-[#027a14] transition-colors shadow-sm">
+        <i class="fas fa-plus"></i>
+        <span class="hidden sm:inline-block sm:ml-2">Tambah Baru</span>
+      </a>
+      {% else %}
+      <div class="w-16 sm:w-24"></div>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="bg-gray-50/50">
+  <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <aside class="hidden lg:block lg:col-span-1">
+        <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Daftar Pengumuman</h2>
+          <div class="space-y-3">
+            {% for p in pengumuman_list %}
+            <a href="{% url 'detail_pengumuman' p.id %}" class="block p-2 rounded-md hover:bg-gray-100 transition-colors">
+              <div class="font-medium text-gray-800 text-sm truncate">{{ p.subjek }}</div>
+              <div class="text-xs text-gray-500">{{ p.created_at|date:"d M Y" }}</div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+
+      <section class="col-span-1 lg:col-span-3">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+          <ul role="list" class="divide-y divide-gray-200">
+            {% for p in pengumuman_list %}
+            <li class="group">
+              <a href="{% url 'detail_pengumuman' p.id %}" class="block p-5 sm:p-6 hover:bg-gray-50 transition">
+                <div class="flex items-center justify-between">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-3 mb-2">
+                      <span
+                        class="inline-block text-white text-xs font-semibold px-2.5 py-1 rounded-full {% if p.tipe == 'PPDB' %} bg-blue-500 {% elif p.tipe == 'Akademik' %} bg-green-500 {% elif p.tipe == 'Libur' %} bg-purple-500 {% elif p.tipe == 'Kegiatan' %} bg-yellow-500 {% elif p.tipe == 'Keuangan' %} bg-red-500 {% else %} bg-gray-500 {% endif %}"
+                      >
+                        {{ p.tipe }}
+                      </span>
+                      <p class="text-xs text-gray-500">{{ p.created_at|date:"d F Y" }}</p>
+                    </div>
+                    <h3 class="text-md md:text-lg font-semibold text-gray-800 group-hover:text-[#039f18] truncate">{{ p.subjek }}</h3>
+                  </div>
+                  <div class="ml-4 flex-shrink-0">
+                    <i class="fas fa-chevron-right text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                  </div>
+                </div>
+              </a>
+            </li>
+            {% empty %}
+            <li class="p-10 text-center">
+              <p class="text-gray-500">Belum ada pengumuman yang dipublikasikan.</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}

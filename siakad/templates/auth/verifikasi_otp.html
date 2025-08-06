@@ -1,0 +1,136 @@
+{% extends 'layout/main.html' %} {% load static %} {% block title %} Verifikasi Kode OTP {% endblock title %} {% block content %}
+<div class="min-h-screen bg-gray-50 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-md w-full space-y-6 text-center">
+    <div>
+      <i class="fas fa-shield-alt text-5xl text-[#039f18]"></i>
+    </div>
+
+    <div class="space-y-2">
+      <h2 class="text-3xl font-extrabold text-gray-900">Masukkan Kode Verifikasi</h2>
+      <p class="text-gray-600 text-base">Kami telah mengirimkan kode 6 digit ke email Anda.</p>
+    </div>
+
+    {% if messages or form.errors %}
+    <div class="space-y-3 text-left">
+      {% for message in messages %}
+      <div
+        class="rounded-lg px-4 py-3 text-sm font-medium {% if message.tags == 'success' %} bg-green-100 text-green-800 {% elif message.tags == 'error' %} bg-red-100 text-red-800 {% elif message.tags == 'warning' %} bg-yellow-100 text-yellow-800 {% else %} bg-slate-700 text-white {% endif %}"
+      >
+        {{ message }}
+      </div>
+      {% endfor %} {% for field, errors in form.errors.items %} {% for error in errors %}
+      <div class="flex items-center bg-red-100 text-red-800 border border-red-200 px-4 py-3 rounded-lg text-sm">
+        <i class="fas fa-exclamation-circle mr-3"></i>
+        <span>{{ error }}</span>
+      </div>
+      {% endfor %} {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" class="space-y-5" novalidate>
+      {% csrf_token %}
+
+      <div>
+        <label for="{{ form.otp.id_for_label }}" class="sr-only">{{ form.otp.label }}</label>
+        <div id="otp-inputs" class="flex items-center justify-center gap-2 md:gap-3">{{ form.otp }}</div>
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          class="relative w-full flex justify-center items-center py-3 px-4 bg-[#039f18] hover:bg-[#027a14] text-white font-semibold rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#039f18]/50 transition-all duration-300 ease-in-out"
+        >
+          <span>Verifikasi & Lanjutkan</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center text-sm">
+      <p id="resend-container" class="text-gray-600">
+        Tidak menerima kode?
+        <span id="countdown-container">Kirim ulang dalam <span id="countdown">60</span> detik.</span>
+        <a href="{% url 'lupa_password' %}" id="resend-link" class="hidden font-medium text-blue-600 hover:text-blue-500 hover:underline"> Kirim ulang kode </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Script 1: Untuk fungsionalitas input OTP (kode Anda, sudah bagus)
+  document.addEventListener("DOMContentLoaded", () => {
+    const otpContainer = document.getElementById("otp-inputs");
+
+    // Event delegation untuk efisiensi
+    otpContainer.addEventListener("keydown", (e) => {
+      const target = e.target;
+      if (!target.classList.contains("otp-input")) return;
+
+      const inputs = Array.from(otpContainer.querySelectorAll(".otp-input"));
+      const index = inputs.indexOf(target);
+
+      if (e.key >= 0 && e.key <= 9 && target.value.length === 0) {
+        setTimeout(() => {
+          if (index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+        }, 10);
+      } else if (e.key === "Backspace" && target.value.length === 0) {
+        if (index > 0) {
+          inputs[index - 1].focus();
+        }
+      }
+    });
+
+    otpContainer.addEventListener("input", (e) => {
+      const target = e.target;
+      if (!target.classList.contains("otp-input")) return;
+      target.value = target.value.replace(/[^0-9]/g, "");
+    });
+
+    otpContainer.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const target = e.target;
+      if (!target.classList.contains("otp-input")) return;
+
+      const inputs = Array.from(otpContainer.querySelectorAll(".otp-input"));
+      const index = inputs.indexOf(target);
+      const pasteData = e.clipboardData
+        .getData("text")
+        .replace(/[^0-9]/g, "")
+        .slice(0, inputs.length - index);
+
+      pasteData.split("").forEach((char, i) => {
+        if (inputs[index + i]) {
+          inputs[index + i].value = char;
+        }
+      });
+
+      const nextFocusIndex = index + pasteData.length;
+      if (inputs[nextFocusIndex]) {
+        inputs[nextFocusIndex].focus();
+      } else {
+        inputs[inputs.length - 1].focus();
+      }
+    });
+  });
+
+  // Script 2: Untuk countdown "Kirim Ulang"
+  document.addEventListener("DOMContentLoaded", () => {
+    const countdownElement = document.getElementById("countdown");
+    const countdownContainer = document.getElementById("countdown-container");
+    const resendLink = document.getElementById("resend-link");
+    let timeLeft = 60; // Waktu dalam detik
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      countdownElement.textContent = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        countdownContainer.classList.add("hidden");
+        resendLink.classList.remove("hidden");
+      }
+    }, 1000);
+  });
+</script>
+{% endblock content %}

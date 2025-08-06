@@ -1,0 +1,142 @@
+{% extends 'layout/main.html' %} {% load static %} {% block title %} Daftar Akun - Sistem Akademik {% endblock title %} {% block content %}
+<div class="min-h-screen bg-gray-50 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-xl w-full space-y-8">
+    <div class="text-center">
+      <img class="h-16 w-16 mx-auto mb-4" src="{% static 'images/ibadurrohman_logo.png' %}" alt="Logo" />
+      <h2 class="text-3xl font-extrabold text-gray-900">Buat Akun Orang Tua</h2>
+      <p class="mt-2 text-md text-gray-600">Lengkapi data di bawah untuk memantau perkembangan anak Anda.</p>
+    </div>
+
+    {% if messages or form.non_field_errors %}
+    <div class="space-y-3">
+      {% for message in messages %}
+      <div
+        class="rounded-lg px-4 py-3 text-sm font-medium {% if message.tags == 'success' %} bg-green-100 text-green-800 {% elif message.tags == 'error' %} bg-red-100 text-red-800 {% elif message.tags == 'warning' %} bg-yellow-100 text-yellow-800 {% else %} bg-slate-700 text-white {% endif %}"
+      >
+        {{ message }}
+      </div>
+      {% endfor %} {% for error in form.non_field_errors %}
+      <div class="flex items-center bg-red-100 text-red-800 border border-red-200 px-4 py-3 rounded-lg text-sm">
+        <i class="fas fa-exclamation-circle mr-3"></i>
+        <span>{{ error }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" id="registerFormOrtu" class="space-y-6">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+        <div>
+          <label for="{{ form.full_name.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.full_name.label }}</label>
+          <div class="mt-1">{{ form.full_name }}</div>
+          {% for error in form.full_name.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.username.label }}</label>
+          <div class="mt-1">{{ form.username }}</div>
+          {% for error in form.username.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="{{ form.nisn_siswa.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.nisn_siswa.label }}</label>
+          <div class="mt-1">{{ form.nisn_siswa }}</div>
+          <p class="mt-1 text-xs text-gray-500">{{ form.nisn_siswa.help_text }}</p>
+          {% for error in form.nisn_siswa.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.email.label }}</label>
+          <div class="mt-1">{{ form.email }}</div>
+          {% for error in form.email.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="{{ form.password1.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.password1.label }}</label>
+          <div class="relative mt-1">
+            {{ form.password1 }}
+            <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-[#039f18]" data-password-toggle>
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          {% for error in form.password1.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="{{ form.password2.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.password2.label }}</label>
+          <div class="relative mt-1">
+            {{ form.password2 }}
+            <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-[#039f18]" data-password-toggle>
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          {% for error in form.password2.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          id="submitBtnOrtu"
+          class="mt-4 relative w-full flex justify-center items-center py-3 px-4 bg-[#039f18] hover:bg-[#027a14] text-white font-semibold rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#039f18]/50 transition-all duration-300 ease-in-out group"
+        >
+          <span>Daftar Sekarang</span>
+          <svg id="loadingSpinnerOrtu" class="hidden animate-spin ml-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center text-sm">
+      <span class="text-gray-600">Sudah punya akun?</span>
+      <a href="{% url 'login_ortu' %}" class="font-medium text-blue-600 hover:text-blue-500 hover:underline"> Masuk di sini </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Script Anda sudah bagus dan akan tetap berfungsi
+  // Loading spinner
+  document.getElementById("registerFormOrtu").addEventListener("submit", function () {
+    const btn = document.getElementById("submitBtnOrtu");
+    const spinner = document.getElementById("loadingSpinnerOrtu");
+    btn.disabled = true;
+    spinner.classList.remove("hidden");
+    btn.querySelector("span").textContent = "Memproses...";
+  });
+
+  // Toggle Password Visibility
+  const toggleButtons = document.querySelectorAll("[data-password-toggle]");
+  toggleButtons.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const input = this.previousElementSibling;
+      const icon = this.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    });
+  });
+</script>
+{% endblock content %}

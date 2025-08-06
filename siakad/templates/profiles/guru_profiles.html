@@ -1,0 +1,103 @@
+{% extends 'layout/main.html' %} {% load static %} {% block title %} Profil Saya - {{ user.get_full_name|default:user.username }} {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<div class="bg-gray-50/50">
+  <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-1 space-y-8">
+        <div class="bg-white rounded-xl shadow-md p-6 text-center sticky top-24">
+          <h2 class="mt-4 text-lg font-bold text-gray-900">{{ user.get_full_name|default:"Nama Belum Diatur" }}</h2>
+          <p class="text-sm text-gray-500">@{{ user.username }}</p>
+
+          <span class="mt-4 inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">{{ jabatan|default:"Staff" }}</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 space-y-8">
+        <div class="bg-white rounded-xl shadow-md">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">Informasi Kepegawaian</h3>
+          </div>
+          <dl class="px-6 py-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">NUPTK</dt>
+              <dd class="mt-1 text-base font-bold text-gray-900">{{ nuptk|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Pendidikan Terakhir</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ pendidikan_terakhir|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Jabatan</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ jabatan|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Terhitung Mulai Tanggal (TMT)</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ tmt|date:"d F Y"|default:"-" }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">Data Pribadi</h3>
+          </div>
+          <dl class="px-6 py-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+            <div class="sm:col-span-2">
+              <dt class="text-sm font-medium text-gray-500">Nama Lengkap</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.get_full_name|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Tempat, Tanggal Lahir</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ tempat_lahir|default:"-" }}, {{ tanggal_lahir|date:"d F Y"|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Email</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.email|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Nomor Telepon</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ nomor_hp|default:"-" }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">Kelas yang Diampu</h3>
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {% for kelas in data_kelas %}
+              <a href="#" class="group block bg-gray-50 rounded-lg p-4 hover:bg-[#039f18] hover:shadow-lg transition-all duration-300">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-bold text-gray-800 group-hover:text-white">{{ kelas.nama_kelas }}</h4>
+                    <p class="text-sm text-gray-500 group-hover:text-green-200">{{ kelas.jumlah_siswa }} Siswa</p>
+                  </div>
+                  <i class="fas fa-chevron-right text-gray-400 group-hover:text-white transition-transform group-hover:translate-x-1"></i>
+                </div>
+              </a>
+              {% empty %}
+              <p class="col-span-2 text-sm text-gray-500">Anda belum menjadi wali kelas di kelas manapun.</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="bg-white rounded-xl shadow-md">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">Pengaturan Keamanan</h3>
+          </div>
+          <div class="px-6 py-6 flex justify-between items-center">
+            <div>
+              <h4 class="text-base font-medium text-gray-800">Ubah Kata Sandi</h4>
+              <p class="text-sm text-gray-500 mt-1">Ganti kata sandi Anda secara berkala untuk menjaga keamanan akun.</p>
+            </div>
+            <a href="#" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50"> Ubah </a>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'layout/main.html' %} {% block title %} Menu Absensi {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<header class="bg-white shadow-sm border-b border-gray-200">
+  <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+    <a href="{% url 'pilih_menu' %}" class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors">
+      <i class="fas fa-arrow-left"></i>
+      <span class="text-sm font-medium hidden sm:block">Kembali</span>
+    </a>
+    <h1 class="text-xl md:text-2xl font-bold text-gray-900 text-center">Menu Absensi</h1>
+    <div class="w-24"></div>
+  </div>
+</header>
+
+<main class="bg-gray-50/50 flex-grow">
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-gray-800">Manajemen Absensi</h2>
+      <p class="mt-2 text-lg text-gray-600">Pilih salah satu menu di bawah untuk mengelola data kehadiran.</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      <a href="{% url 'rekap_absensi' %}" class="group block text-center bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-500 to-[#039f18] text-white shadow-lg mb-5">
+          <i class="fas fa-file-alt text-4xl transition-transform duration-300 group-hover:scale-110"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900">Rekap Absensi</h3>
+        <p class="mt-1 text-sm text-gray-500">Lihat riwayat dan rekapitulasi data kehadiran.</p>
+      </a>
+
+      <a href="{% url 'absensi' %}" class="group block text-center bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-500 to-[#039f18] text-white shadow-lg mb-5">
+          <i class="fas fa-user-check text-4xl transition-transform duration-300 group-hover:scale-110"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900">Mulai Absensi</h3>
+        <p class="mt-1 text-sm text-gray-500">Lakukan pencatatan absensi untuk hari ini.</p>
+      </a>
+    </div>
+  </div>
+</main>
+{% endblock %}

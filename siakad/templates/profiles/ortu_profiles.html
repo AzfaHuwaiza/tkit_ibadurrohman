@@ -1,0 +1,91 @@
+{% extends 'layout/main.html' %} {% load static %} {% block title %} Profil Saya - {{ user.get_full_name|default:user.username }} {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<div class="bg-gray-50/50">
+  <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-1 space-y-8">
+        <div class="bg-white rounded-xl shadow-md p-6 text-center">
+          <h2 class="mt-4 text-LG font-bold text-gray-900">{{ user.get_full_name|default:"Nama Belum Diatur" }}</h2>
+          <p class="text-sm text-gray-500">@{{ user.username }}</p>
+
+          <div class="mt-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">Orang Tua dari {{ user.orangtuamurid.siswa.nama_lengkap|default:"-"|upper }}</span>
+          </div>
+        </div>
+
+        {% if not user.is_staff and not user.is_superuser %} {% if not user.orangtuamurid.nomor_hp or not user.orangtuamurid.alamat %}
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg shadow-sm">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <i class="fas fa-exclamation-triangle text-yellow-500"></i>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm text-yellow-700">
+                Profil Anda belum lengkap.
+                <a href="{% url 'edit_profile_ortu' %}" class="font-medium underline text-yellow-800 hover:text-yellow-900"> Lengkapi sekarang </a>
+              </p>
+            </div>
+          </div>
+        </div>
+        {% endif %} {% endif %}
+      </div>
+
+      <div class="lg:col-span-2 space-y-8">
+        <div class="bg-white rounded-xl shadow-md">
+          <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+            <h3 class="text-lg font-semibold text-gray-900">Informasi Detail</h3>
+            <a
+              href="{% url 'edit_profile_ortu' %}"
+              class="inline-flex items-center px-4 py-2 border border-transparent rounded-full text-sm font-medium text-white bg-[#039f18] hover:bg-[#027a14] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#039f18]"
+            >
+              <i class="fas fa-edit mr-2"></i>
+              Edit Profil
+            </a>
+          </div>
+          <dl class="px-6 py-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Nama Lengkap</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.get_full_name|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Email</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.email|default:"-" }}</dd>
+            </div>
+            {% if not user.is_staff and not user.is_superuser %}
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Nama Anak</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.orangtuamurid.siswa.nama_lengkap|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">NISN Anak</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.orangtuamurid.siswa.nisn|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Nomor Telepon</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.orangtuamurid.nomor_hp|default:"-" }}</dd>
+            </div>
+            <div class="sm:col-span-1">
+              <dt class="text-sm font-medium text-gray-500">Alamat</dt>
+              <dd class="mt-1 text-base text-gray-900">{{ user.orangtuamurid.alamat|default:"-" }}</dd>
+            </div>
+            {% endif %}
+          </dl>
+        </div>
+
+        <!-- <div class="bg-white rounded-xl shadow-md">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">Pengaturan Keamanan</h3>
+          </div>
+          <div class="px-6 py-6 flex justify-between items-center">
+            <div>
+              <h4 class="text-base font-medium text-gray-800">Ubah Kata Sandi</h4>
+              <p class="text-sm text-gray-500 mt-1">Ganti kata sandi Anda secara berkala untuk menjaga keamanan akun.</p>
+            </div>
+            <a href="#" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50"> Ubah </a>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

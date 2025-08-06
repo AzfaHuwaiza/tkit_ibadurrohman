@@ -1,0 +1,43 @@
+{% extends 'layout/main.html' %}
+
+<!-- Load -->
+{% block title %} Pilih Akses {% endblock title %}
+
+<!-- Start Content -->
+{% block content %}
+<div class="flex items-center justify-center min-h-screen px-4 bg-gray-50">
+  <div class="max-w-3xl w-full space-y-8 bg-white p-8 rounded-lg shadow-md">
+    <div class="text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-[#039f18] tracking-tight">Pilih Akses</h2>
+      <p class="mt-2 text-gray-600">Silakan pilih akses Anda untuk melanjutkan ke sistem</p>
+    </div>
+
+    <!-- TAMPILIN MESSAGES -->
+    {% if messages %}
+    <div class="mb-4 space-y-2">
+      {% for message in messages %}
+      <div class="rounded-lg px-4 py-3 text-sm font-medium {% if message.tags == 'success' %} bg-green-500/20 text-green-400 {% elif message.tags == 'error' %} bg-red-500/20 text-red-400 {% else %} bg-slate-700 text-white {% endif %}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <!-- Card Guru -->
+      <a href="{% url 'login_guru' %}" class="block rounded-md bg-[#039f18] p-6 shadow text-white text-center focus:outline-none focus:ring-2 focus:ring-[#026b10] transition-colors hover:bg-[#026b10]">
+        <h3 class="text-xl font-semibold mb-2">Guru</h3>
+        <p class="text-sm text-green-200 mb-4">Pengelolaan akademik</p>
+        <div class="inline-block bg-white text-[#039f18] px-5 py-2 rounded font-semibold">Masuk sebagai Guru</div>
+      </a>
+
+      <!-- Card Orang Tua -->
+      <a href="{% url 'login_ortu' %}" class="block rounded-md bg-[#039f18] p-6 shadow text-white text-center focus:outline-none focus:ring-2 focus:ring-[#026b10] transition-colors hover:bg-[#026b10]">
+        <h3 class="text-xl font-semibold mb-2">Orang Tua</h3>
+        <p class="text-sm text-green-200 mb-4">Memantau perkembangan dan informasi anak</p>
+        <div class="inline-block bg-white text-[#039f18] px-5 py-2 rounded font-semibold">Masuk sebagai Orang Tua</div>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

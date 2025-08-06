@@ -1,0 +1,72 @@
+{% extends 'layout/main.html' %} {% load static %} {% block title %} Tambah Pengumuman Baru {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<form method="POST" enctype="multipart/form-data" id="pengumuman-form">
+  {% csrf_token %}
+
+  <header class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <a href="{% url 'pengumuman' %}" class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors">
+        <i class="fas fa-arrow-left"></i>
+        <span class="text-sm font-medium hidden sm:block">Batal</span>
+      </a>
+      <h1 class="text-xl font-bold text-gray-900 text-center truncate hidden md:block">Tambah Pengumuman Baru</h1>
+      <div>
+        <button type="submit" form="pengumuman-form" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#039f18] rounded-full hover:bg-[#027a14] transition-colors shadow-sm">
+          Simpan Pengumuman
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="bg-gray-50/50">
+    <div class="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-xl shadow-md">
+        <div class="p-6 sm:p-8">
+          {% if form.non_field_errors %}
+          <div class="mb-6 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-r-lg">
+            {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="sm:col-span-2">
+              <label for="{{ form.subjek.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.subjek.label }}</label>
+              <div class="mt-1">{{ form.subjek }}</div>
+              {% for error in form.subjek.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+              {% endfor %}
+            </div>
+
+            <div>
+              <label for="{{ form.tipe.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.tipe.label }}</label>
+              <div class="mt-1">{{ form.tipe }}</div>
+              {% for error in form.tipe.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+              {% endfor %}
+            </div>
+
+            <div>
+              <label for="{{ form.file_lampiran.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.file_lampiran.label }}</label>
+              <div class="mt-1">{{ form.file_lampiran }}</div>
+              <p class="text-xs text-gray-500 mt-1">{{ form.file_lampiran.help_text }}</p>
+              {% for error in form.file_lampiran.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+              {% endfor %}
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="{{ form.deskripsi.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.deskripsi.label }}</label>
+              <div class="mt-1">{{ form.deskripsi }}</div>
+              {% for error in form.deskripsi.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</form>
+{% endblock %}

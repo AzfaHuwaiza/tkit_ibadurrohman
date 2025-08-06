@@ -1,0 +1,170 @@
+{% extends 'layout/main.html' %} {% load static %}
+
+<!-- title -->
+{% block title %} {% if form.instance.pk %} Ubah Data Guru {% else %} Tambah Data Guru {% endif %} {% endblock title %}
+
+<!-- Start Content -->
+{% block content %}
+
+<!-- Navbar -->
+{% include 'layout/navbar_siakad.html' %}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-2xl w-full bg-white p-8 md:p-10 rounded-2xl shadow-2xl space-y-6 transform transition-all hover:scale-[1.01]">
+    <div class="relative text-center">
+      <a href="{% url 'data_guru' %}" class="absolute -ml-3 left-0 rounded-full text-gray-400 hover:text-[#039f18] transition-all duration-200">
+        <span class="sr-only">Kembali</span>
+        <i class="fas fa-arrow-left text-2xl"></i>
+      </a>
+      {% if form.instance.pk %}
+      <h2 class="text-3xl md:text-4xl font-bold text-[#039f18] mb-1 tracking-tight">Ubah Data Guru</h2>
+      <p class="text-gray-500 text-base">Anda sedang mengubah data untuk <span class="font-semibold text-gray-800">{{ form.instance.first_name }} {{ form.instance.last_name }}</span>.</p>
+      {% else %}
+      <h2 class="text-3xl md:text-4xl font-bold text-[#039f18] mb-1 tracking-tight">Tambah Data Guru</h2>
+      <p class="text-gray-500 text-base">Masukkan data guru baru untuk <span class="font-semibold text-[#039f18]">TKIT Ibadurrohman</span>.</p>
+      {% endif %}
+    </div>
+
+    {% if messages or form.non_field_errors %}
+    <div class="space-y-3">
+      {% for message in messages %}
+      <div
+        class="rounded-lg px-4 py-3 text-sm font-medium {% if message.tags == 'success' %} bg-green-500/20 text-green-700 {% elif message.tags == 'error' %} bg-red-500/20 text-red-700 {% elif message.tags == 'warning' %} bg-yellow-500/20 text-yellow-700 {% else %} bg-slate-700 text-white {% endif %}"
+      >
+        {{ message }}
+      </div>
+      {% endfor %} {% for error in form.non_field_errors %}
+      <div class="flex items-center bg-red-50 text-red-700 border border-red-200 px-4 py-3 rounded-lg text-sm">
+        <i class="fas fa-exclamation-circle mr-3"></i>
+        <span>{{ error }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" id="addGuruForm" class="space-y-5">
+      {% csrf_token %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label for="{{ form.nuptk.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ form.nuptk.label }}</label>
+          <div class="relative mt-1">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i class="fas fa-id-card text-gray-400"></i></div>
+            {{ form.nuptk }}
+          </div>
+          {% for error in form.nuptk.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+        <div>
+          <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ form.username.label }}</label>
+          <div class="relative mt-1">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i class="fas fa-at text-gray-400"></i></div>
+            {{ form.username }}
+          </div>
+          {% for error in form.username.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label for="{{ form.tempat_lahir.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ form.tempat_lahir.label }}</label>
+          <div class="relative mt-1">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i class="fas fa-map-marker-alt text-gray-400"></i></div>
+            {{ form.tempat_lahir }}
+          </div>
+          {% for error in form.tempat_lahir.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+        <div>
+          <label for="{{ form.tanggal_lahir.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ form.tanggal_lahir.label }}</label>
+          <div class="relative mt-1">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i class="fas fa-calendar-alt text-gray-400"></i></div>
+            {{ form.tanggal_lahir }}
+          </div>
+          {% for error in form.tanggal_lahir.errors %}
+          <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% for field in form %} {% if field.name not in "nuptk,username,tempat_lahir,tanggal_lahir" %}
+      <div>
+        <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-1">{{ field.label }}</label>
+        <div class="relative mt-1">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            {% if field.name == 'full_name' %}
+            <i class="fas fa-user-tie text-gray-400"></i>
+            {% elif field.name == 'email' %}
+            <i class="fas fa-envelope text-gray-400"></i>
+            {% elif field.name == 'nomor_hp' %}
+            <i class="fas fa-phone text-gray-400"></i>
+            {% elif field.name == 'pendidikan_terakhir' or field.name == 'jabatan' %}
+            <i class="fas fa-graduation-cap text-gray-400"></i>
+            {% elif field.name == 'tmt' %}
+            <i class="fas fa-calendar-check text-gray-400"></i>
+            {% elif 'password' in field.name %}
+            <i class="fas fa-lock text-gray-400"></i>
+            {% endif %}
+          </div>
+          {{ field }} {% if 'password' in field.name %}
+          <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-[#039f18]" data-password-toggle>
+            <i class="fas fa-eye"></i>
+          </button>
+          {% endif %}
+        </div>
+        {% for error in field.errors %}
+        <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+        {% endfor %}
+      </div>
+      {% endif %} {% endfor %}
+
+      <div>
+        <button
+          type="submit"
+          id="submitBtnGuru"
+          class="mt-4 relative w-full flex justify-center items-center py-3 px-5 bg-[#039f18] hover:bg-[#027a14] text-white font-semibold rounded-lg shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-[#039f18]/50 transition-all duration-300 ease-in-out group"
+        >
+          <i class="fas fa-user-plus mr-2 text-lg transform group-hover:scale-110 transition-transform"></i>
+          <span>Tambah Guru</span>
+          <svg id="loadingSpinnerGuru" class="hidden animate-spin ml-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById("addGuruForm").addEventListener("submit", function () {
+    const btn = document.getElementById("submitBtnGuru");
+    const spinner = document.getElementById("loadingSpinnerGuru");
+    btn.disabled = true;
+    spinner.classList.remove("hidden");
+    btn.querySelector("span").textContent = "Menyimpan...";
+  });
+
+  const toggleButtons = document.querySelectorAll("[data-password-toggle]");
+  toggleButtons.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const input = this.closest(".relative").querySelector("input, select");
+      const icon = this.querySelector("i");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    });
+  });
+</script>
+
+{% endblock content %}

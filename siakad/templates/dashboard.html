@@ -1,0 +1,351 @@
+{% extends 'layout/main.html' %} {% load static %}
+
+<!-- title -->
+{% block title %} Home {% endblock title %}
+
+<!-- Style -->
+{% block style %}
+<style>
+  .tab-btn {
+    @apply px-4 py-2 text-sm font-medium rounded-md border border-green-600 text-green-600 hover:bg-green-600 hover:text-white transition;
+  }
+
+  .active-tab {
+    @apply bg-green-600 text-white;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(to right, rgba(3, 159, 24, 0.9), /* #039f18 dengan opacity 0.9 */ rgba(34, 197, 94, 0.8) /* hijau lebih terang */),
+      url("https://via.placeholder.com/1920x700/DDDDDD/808080?text=Anak-Anak+Ceria+Bermain+di+TK+IT+Ibadurrohman");
+    background-size: cover;
+    background-position: center;
+  }
+  .section-title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem; /* 40px */
+    color: #039f18; /* green-700 */
+    margin-bottom: 2rem; /* mb-8 */
+    text-align: center;
+    position: relative;
+  }
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: #facc15; /* yellow-400 */
+    margin: 0.5rem auto 0; /* mt-2 mx-auto */
+    border-radius: 2px;
+  }
+  .card-hover-effect {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  }
+  .card-hover-effect:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  .btn-primary {
+    @apply bg-yellow-400 hover:bg-yellow-500 text-green-800 font-semibold py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:-translate-y-0.5;
+  }
+  .scroll-mt-custom {
+    scroll-margin-top: 100px; /* Sesuaikan dengan tinggi navbar Anda */
+  }
+</style>
+{% endblock style %}
+
+<!-- Start Content -->
+{% block content %}
+
+<!-- Navbar -->
+{% include 'layout/navbar.html' %}
+
+<header class="hero-gradient text-white relative overflow-hidden">
+  <div class="container mx-auto px-6 py-32 md:py-48 text-center relative z-10">
+    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight font-pattaya tracking-wider">TK IT Ibadurrohman</h1>
+    <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto font-light">Membentuk Generasi Qur'ani, Cerdas, Kreatif, dan Berakhlak Karimah dalam Lingkungan yang Menyenangkan.</p>
+  </div>
+  <div
+    class="absolute bottom-0 left-0 w-full h-20"
+    style="
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox=\'0 0 1440 120\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M0 47.6667L60 55.5C120 63.3333 240 79 360 82.8333C480 86.6667 600 79 720 67.25C840 55.5 960 39.75 1080 35.8333C1200 31.9167 1320 39.75 1380 43.6667L1440 47.6667V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V47.6667Z\' fill=\'%23f0fdf4\'/></svg>');
+      background-repeat: no-repeat;
+      background-size: cover;
+    "
+  ></div>
+</header>
+
+<main class="container mx-auto px-6 py-16">
+  <section id="profil" class="mb-24 scroll-mt-custom">
+    <h2 class="section-title">Kenali Kami Lebih Dekat</h2>
+    <div class="flex flex-col lg:flex-row items-center gap-12 bg-white p-8 sm:p-12 rounded-xl shadow-2xl">
+      <div class="lg:w-1/2">
+        <img src="https://st3.depositphotos.com/1642684/33341/v/450/depositphotos_333413940-stock-illustration-cute-children-playing-pencil-house.jpg" alt="Profil TK IT Ibadurrohman" class="rounded-lg shadow-lg w-full object-cover" />
+      </div>
+
+      <div class="lg:w-1/2 w-full">
+        <h3 class="text-2xl font-semibold text-green-700 mb-4">Visi & Misi Kami</h3>
+
+        <!-- Tombol Tab -->
+        <div class="flex gap-4 mb-6">
+          <button onclick="tampilkanKonten('visi')" id="btn-visi" class="px-4 py-2 text-sm font-medium rounded-md border border-green-600 text-green-600 hover:bg-green-600 hover:text-white transition">Visi</button>
+          <button onclick="tampilkanKonten('misi')" id="btn-misi" class="px-4 py-2 text-sm font-medium rounded-md border border-green-600 text-green-600 hover:bg-green-600 hover:text-white transition">Misi</button>
+        </div>
+
+        <!-- Konten Visi -->
+        <div id="konten-visi" class="tab-content">
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Di TK IT Ibadurrohman, kami percaya bahwa setiap anak adalah bintang. Visi kami adalah menjadi lembaga pendidikan pra-sekolah unggulan yang menghasilkan generasi penerus yang tidak hanya cerdas secara akademis, tetapi juga
+            memiliki pondasi agama yang kuat dan akhlak mulia.
+          </p>
+        </div>
+
+        <!-- Konten Misi -->
+        <div id="konten-misi" class="tab-content hidden">
+          <ul class="space-y-3 text-gray-600 mb-4 leading-relaxed">
+            <li class="flex items-start"><i class="fas fa-check-circle text-yellow-500 mr-3 mt-1"></i>Menanamkan nilai-nilai Islam sejak dini melalui pembelajaran yang menyenangkan.</li>
+            <li class="flex items-start"><i class="fas fa-check-circle text-yellow-500 mr-3 mt-1"></i>Mengembangkan potensi kecerdasan majemuk anak.</li>
+            <li class="flex items-start"><i class="fas fa-check-circle text-yellow-500 mr-3 mt-1"></i>Menciptakan lingkungan belajar yang aman, nyaman, dan inspiratif.</li>
+          </ul>
+        </div>
+
+        <a href="#" class="btn-secondary text-sm mt-4 inline-block"> <i class="fas fa-info-circle mr-2"></i> Pelajari Lebih Lanjut </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pengumuman" class="mb-24 scroll-mt-custom">
+    <h2 class="section-title">Info & Pengumuman</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for pengumuman in pengumuman_terbaru %}
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover-effect flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex justify-between items-center mb-3">
+            <span
+              class="inline-block {% if pengumuman.tipe == 'PPDB' %}bg-blue-500 {% elif pengumuman.tipe == 'Akademik' %}bg-green-500 {% elif pengumuman.tipe == 'Libur' %}bg-purple-500 {% elif pengumuman.tipe == 'Kegiatan' %}bg-yellow-500 {% elif pengumuman.tipe == 'Keuangan' %}bg-red-500 {% else %}bg-gray-500{% endif %} text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
+            >
+              {{ pengumuman.tipe }}
+            </span>
+            <span class="text-gray-500 text-sm"><i class="far fa-calendar-alt mr-1"></i> {{ pengumuman.created_at|date:"d M Y" }}</span>
+          </div>
+          <h3 class="text-xl font-semibold text-green-700 mb-2">{{ pengumuman.subjek }}</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-4">{{ pengumuman.deskripsi|truncatewords:10 }}</p>
+        </div>
+        <a href="{% url 'detail_pengumuman' pengumuman.id %}" class="block bg-green-50 hover:bg-green-100 text-green-600 font-medium p-4 text-center transition duration-300"> Selengkapnya <i class="fas fa-arrow-right ml-1 text-xs"></i> </a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="{% url 'pengumuman' %}" class="btn-secondary text-base"> <i class="fas fa-newspaper mr-2"></i> Semua Pengumuman </a>
+    </div>
+  </section>
+
+  <section id="fasilitas" class="mb-24 scroll-mt-custom">
+    <h2 class="section-title">Fasilitas Pendukung Belajar</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover-effect">
+        <div class="text-5xl text-yellow-500 mb-4"><i class="fas fa-school"></i></div>
+        <h3 class="text-lg font-semibold text-green-700 mb-2">Ruang Kelas Nyaman</h3>
+        <p class="text-gray-600 text-sm">Dilengkapi AC dan media belajar interaktif.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover-effect">
+        <div class="text-5xl text-yellow-500 mb-4"><i class="fas fa-book-reader"></i></div>
+        <h3 class="text-lg font-semibold text-green-700 mb-2">Perpustakaan Mini</h3>
+        <p class="text-gray-600 text-sm">Koleksi buku cerita anak yang beragam.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover-effect">
+        <div class="text-5xl text-yellow-500 mb-4"><i class="fas fa-mosque"></i></div>
+        <h3 class="text-lg font-semibold text-green-700 mb-2">Musholla Bersih</h3>
+        <p class="text-gray-600 text-sm">Untuk kegiatan ibadah dan mengaji.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover-effect">
+        <div class="text-5xl text-yellow-500 mb-4"><i class="fas fa-child"></i></div>
+        <h3 class="text-lg font-semibold text-green-700 mb-2">Arena Bermain Outdoor</h3>
+        <p class="text-gray-600 text-sm">Aman dan merangsang motorik anak.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kegiatan" class="mb-24 scroll-mt-custom">
+    <h2 class="section-title">Momen Ceria di Sekolah</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="bg-white rounded-xl shadow-xl overflow-hidden card-hover-effect group">
+        <div class="relative">
+          <img src="https://i.pinimg.com/originals/39/08/1a/39081ad7b45a62ab90825d16d79ab179.jpg" alt="Manasik Haji Cilik" class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-300" />
+          <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 bg-green-600 text-white px-4 py-2 text-sm font-semibold">Manasik Haji Cilik</div>
+        </div>
+        <div class="p-5">
+          <p class="text-gray-600 text-sm mb-3 leading-relaxed">Anak-anak belajar tata cara ibadah haji dengan cara yang menyenangkan dan mudah dipahami.</p>
+          <a href="#" class="text-sm text-yellow-500 hover:text-yellow-600 font-semibold">Lihat Album <i class="fas fa-images ml-1"></i></a>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-xl overflow-hidden card-hover-effect group">
+        <div class="relative">
+          <img
+            src="https://png.pngtree.com/thumb_back/fh260/background/20230518/pngtree-children-s-room-the-best-preschool-or-kindergarten-classroom-in-3d-image_2584727.jpg"
+            alt="Outing Class"
+            class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-300"
+          />
+          <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 bg-green-600 text-white px-4 py-2 text-sm font-semibold">Outing Class Edukatif</div>
+        </div>
+        <div class="p-5">
+          <p class="text-gray-600 text-sm mb-3 leading-relaxed">Belajar langsung dari alam! Pengalaman seru di kebun edukasi mengenalkan anak pada flora dan fauna.</p>
+          <a href="#" class="text-sm text-yellow-500 hover:text-yellow-600 font-semibold">Lihat Album <i class="fas fa-images ml-1"></i></a>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-xl overflow-hidden card-hover-effect group">
+        <div class="relative">
+          <img
+            src="https://png.pngtree.com/thumb_back/fh260/background/20220522/pngtree-classroom-interior-education-elementary-kindergarten-children-school-illustration-image_1387915.jpg"
+            alt="Peringatan Hari Besar Islam"
+            class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-300"
+          />
+          <div class="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 bg-green-600 text-white px-4 py-2 text-sm font-semibold">Peringatan Hari Besar</div>
+        </div>
+        <div class="p-5">
+          <p class="text-gray-600 text-sm mb-3 leading-relaxed">Menanamkan kecintaan pada Islam melalui berbagai kegiatan kreatif saat hari besar Islam.</p>
+          <a href="#" class="text-sm text-yellow-500 hover:text-yellow-600 font-semibold">Lihat Album <i class="fas fa-images ml-1"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-12">
+      <a href="#" class="btn-secondary text-base"> <i class="fas fa-camera-retro mr-2"></i> Galeri Lengkap </a>
+    </div>
+  </section>
+
+  <!-- <section id="pendaftaran" class="bg-gradient-to-br from-green-600 to-emerald-700 text-white py-20 rounded-xl shadow-2xl scroll-mt-custom overflow-hidden relative">
+    <div class="absolute -top-10 -left-10 w-32 h-32 bg-yellow-400 rounded-full opacity-30"></div>
+    <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-yellow-400 rounded-full opacity-30"></div>
+    <div class="container mx-auto text-center relative z-10 px-6">
+      <h2 class="text-4xl font-bold mb-4 font-pattaya">Ayo, Bergabung Bersama Kami!</h2>
+      <p class="text-lg mb-10 max-w-2xl mx-auto">Berikan awal pendidikan terbaik bagi buah hati Anda di lingkungan yang Islami, aman, dan penuh keceriaan. Kuota terbatas!</p>
+    </div>
+  </section> -->
+</main>
+
+<footer id="kontak" class="bg-gray-800 text-gray-300 pt-20 pb-8 scroll-mt-custom relative overflow-hidden">
+  <div
+    class="absolute top-0 left-0 w-full h-16 -mt-px"
+    style="
+      background-image: url('data:image/svg+xml;utf8,<svg viewBox=\'0 0 1440 64\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M0 30.0001L60 33.8334C120 37.6667 240 45.3334 360 46.5834C480 47.8334 600 42.6667 720 38.7501C840 34.8334 960 32.1667 1080 33.8334C1200 35.5001 1320 41.5001 1380 44.5001L1440 47.5001V0H1380C1320 0 1200 0 1080 0C960 0 840 0 720 0C600 0 480 0 360 0C240 0 120 0 60 0H0V30.0001Z\' fill=\'%23f0fdf4\'/></svg>');
+      background-repeat: no-repeat;
+      background-size: cover;
+    "
+  ></div>
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+      <div>
+        <h3 class="text-2xl font-pattaya text-white mb-5">TK IT Ibadurrohman</h3>
+        <p class="mb-2 flex items-start"><i class="fas fa-map-marker-alt mr-3 mt-1 text-green-400"></i> Jl. Lengkong Tengah, RT.03/RW.02 Lengkongsari, Kec. Tawang, Kota Tasikmalaya, Jawa Barat 46111</p>
+        <a href="https://wa.me/6285222968163/" target="_blank" class="mb-2 flex items-center"><i class="fas fa-phone-alt mr-3 text-green-400"></i> +(62) 852-2296-8163</a>
+        <p class="flex items-center"><i class="fas fa-envelope mr-3 text-green-400"></i> guru@tkitibadurrohman.sch.id</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold text-white mb-5">Jam Operasional</h3>
+        <p class="mb-1">Senin - Jumat: 07.30 - 12.00 WIB</p>
+        <p>Sabtu - Minggu & Hari Libur Nasional: Tutup</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold text-white mb-5">Jelajahi</h3>
+        <ul class="space-y-2">
+          <li><a href="#profil" class="hover:text-green-400 transition-colors">Tentang Kami</a></li>
+          <li><a href="#pengumuman" class="hover:text-green-400 transition-colors">Berita Sekolah</a></li>
+          <li><a href="#kegiatan" class="hover:text-green-400 transition-colors">Galeri Foto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold text-white mb-5">Ikuti Kami</h3>
+        <div class="flex space-x-4 mb-4">
+          <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-2xl"><i class="fab fa-facebook-square"></i></a>
+          <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-2xl"><i class="fab fa-instagram-square"></i></a>
+          <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-2xl"><i class="fab fa-youtube-square"></i></a>
+          <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-2xl"><i class="fab fa-whatsapp-square"></i></a>
+        </div>
+        <div class="mt-4">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d516.6032135991311!2d108.22633592345056!3d-7.324245991334512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f575033a15669%3A0x45dfae3e0d40f8ff!2sTKIT%20&#39;IBADURROHMAN!5e0!3m2!1sid!2sid!4v1748461917975!5m2!1sid!2sid"
+            width="100%"
+            height="150"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="rounded-md"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+    <hr class="my-8 border-gray-700" />
+    <p class="text-center text-gray-500 text-sm">&copy; <span id="tahun"></span> TK IT Ibadurrohman. Didesain dengan <i class="fas fa-heart text-red-500"></i> untuk Generasi Terbaik.</p>
+  </div>
+</footer>
+
+<!-- End Content -->
+{% endblock content %}
+
+<!-- Script -->
+{% block script %}
+
+<script>
+  function tampilkanLoading(event) {
+    event.preventDefault(); // Biar bisa nunggu sebentar sebelum redirect
+    const btn = document.getElementById("aksesBtn");
+    const text = document.getElementById("aksesText");
+
+    btn.classList.add("bg-[#039f18]", "text-white"); // efek aktif
+    text.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+
+    // Setelah 800ms baru redirect
+    setTimeout(() => {
+      window.location.href = btn.href;
+    }, 800); // kamu bisa ubah sesuai kebutuhan
+  }
+
+  // Reset tombol jika kembali dari halaman lain
+  window.addEventListener("pageshow", function () {
+    const text = document.getElementById("aksesText");
+    if (text) {
+      text.innerHTML = "Akses Sistem Akademik";
+    }
+  });
+
+  function tampilkanKonten(id) {
+    // Sembunyikan semua konten
+    document.getElementById("konten-visi").classList.add("hidden");
+    document.getElementById("konten-misi").classList.add("hidden");
+
+    // Reset tombol
+    document.getElementById("btn-visi").classList.remove("bg-green-600", "text-white", "font-bold");
+    document.getElementById("btn-visi").classList.add("text-green-600");
+    document.getElementById("btn-misi").classList.remove("bg-green-600", "text-white", "font-bold");
+    document.getElementById("btn-misi").classList.add("text-green-600");
+
+    // Tampilkan sesuai ID
+    document.getElementById("konten-" + id).classList.remove("hidden");
+    const btn = document.getElementById("btn-" + id);
+    btn.classList.add("bg-green-600", "text-white", "font-bold");
+    btn.classList.remove("text-green-600");
+
+    currentTab = id;
+  }
+
+  // Otomatis pindah tab setiap 10 detik
+  let currentTab = "visi";
+  setInterval(() => {
+    currentTab = currentTab === "visi" ? "misi" : "visi";
+    tampilkanKonten(currentTab);
+  }, 10000); // 10000 ms = 10 detik
+
+  // Jalankan pertama kali
+  tampilkanKonten("visi");
+</script>
+
+<!-- End -->
+{% endblock script %}

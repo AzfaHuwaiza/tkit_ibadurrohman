@@ -1,0 +1,129 @@
+{% extends 'layout/main.html' %}
+
+<!-- load -->
+{% load custom_filters %} {% block title %}Home{% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<main class="bg-gray-50 min-h-screen">
+  <!-- Hero Section -->
+  <section class="relative bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="relative z-10 pt-20 pb-24 lg:pt-32 lg:pb-32">
+        <div class="max-w-3xl mx-auto text-center sm:text-left">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight text-gray-900">
+            <span class="block">Selamat Datang di</span>
+            <span class="block text-[#039f18]">TKIT Ibadurrohman</span>
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-gray-600 max-w-xl mx-auto sm:mx-0">Platform pendidikan terpadu untuk memantau perkembangan siswa TKIT Ibadurrohman</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Cards -->
+  <section class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Akademik Card -->
+      <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center space-x-4">
+            <div class="flex-shrink-0 rounded-lg p-4 bg-gradient-to-tr from-[#027a13] to-[#04bf1f] text-white">
+              <i class="fas fa-book text-3xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900">Akademik</h3>
+              <p class="mt-1 text-gray-600">Absensi dan Perkembangan Anak</p>
+            </div>
+          </div>
+          <div class="mt-auto pt-6 text-right">
+            <a href="{% url 'pilih_menu' %}" class="inline-flex items-center text-[#039f18] hover:text-[#026b10] font-medium transition-colors duration-200"> Lihat Detail <i class="fas fa-arrow-right ml-2"></i> </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengumuman Card -->
+      <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center space-x-4">
+            <div class="flex-shrink-0 rounded-lg p-4 bg-gradient-to-tr from-[#027a13] to-[#04bf1f] text-white">
+              <i class="fas fa-bullhorn text-3xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900">Pengumuman</h3>
+              <p class="mt-1 text-gray-600">Informasi terbaru</p>
+            </div>
+          </div>
+          <div class="mt-auto pt-6 text-right">
+            <a href="{% url 'pengumuman' %}" class="inline-flex items-center text-[#039f18] hover:text-[#026b10] font-medium transition-colors duration-200"> Lihat Detail <i class="fas fa-arrow-right ml-2"></i> </a>
+          </div>
+        </div>
+      </div>
+
+      {% if user.is_superuser %}
+      <!-- Data Card Superuser -->
+      <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center space-x-4">
+            <div class="flex-shrink-0 rounded-lg p-4 bg-gradient-to-tr from-[#027a13] to-[#04bf1f] text-white">
+              <i class="fas fa-users text-3xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900">Data</h3>
+              <p class="mt-1 text-gray-600">Kumpulan Data Sistem Informasi Akademik</p>
+            </div>
+          </div>
+          <div class="mt-auto pt-6 text-right">
+            <a href="{% url 'menu_data' %}" class="inline-flex items-center text-[#039f18] hover:text-[#026b10] font-medium transition-colors duration-200"> Lihat Detail <i class="fas fa-arrow-right ml-2"></i> </a>
+          </div>
+        </div>
+      </div>
+      {% endif %} {% if user.is_staff and not user.is_superuser %}
+      <!-- Data Card Staff -->
+      <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col">
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center space-x-4">
+            <div class="flex-shrink-0 rounded-lg p-4 bg-gradient-to-tr from-[#027a13] to-[#04bf1f] text-white">
+              <i class="fas fa-users text-3xl"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900">Data Siswa</h3>
+              <p class="mt-1 text-gray-600">Kumpulan Data Siswa</p>
+            </div>
+          </div>
+          <div class="mt-auto pt-6 text-right">
+            <a href="{% url 'data_siswa' %}" class="inline-flex items-center text-[#039f18] hover:text-[#026b10] font-medium transition-colors duration-200"> Lihat Detail <i class="fas fa-arrow-right ml-2"></i> </a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Recent Activities -->
+  <section class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-16">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8">Aktivitas Terbaru</h2>
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <div class="p-8">
+        <div class="space-y-6">
+          {% for pengumuman in pengumuman_terbaru %}
+          <div class="flex items-center space-x-4">
+            <div class="flex-shrink-0 rounded-full bg-[#039f18] p-3 text-white">
+              <i class="fas fa-bell text-xl"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-900 text-md">{{ pengumuman.tipe }}: {{ pengumuman.subjek }}</p>
+              <p class="text-gray-600 text-sm">{{ pengumuman.created_at|smart_timesince }}</p>
+            </div>
+          </div>
+          {% empty %}
+          <p class="text-gray-600 text-center">Belum ada pengumuman.</p>
+          {% endfor %}
+        </div>
+        <div class="mt-8 text-right">
+          <a href="{% url 'pengumuman' %}" class="text-[#039f18] font-medium hover:underline">Lihat Pengumuman Lainnya →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% endblock %}

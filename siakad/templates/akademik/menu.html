@@ -1,0 +1,45 @@
+{% extends 'layout/main.html' %} {% block title %} Menu Akademik {% endblock title %} {% block content %} {% include 'layout/navbar_siakad.html' %}
+
+<header class="bg-white shadow-sm border-b border-gray-200">
+  <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8 grid grid-cols-7 items-center">
+    <!-- KIRI: Tombol Kembali -->
+    <a href="{% url 'home' %}" class="flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors">
+      <i class="fas fa-arrow-left"></i>
+      <span class="hidden md:inline text-sm font-medium">Kembali</span>
+    </a>
+
+    <!-- TENGAH: Judul -->
+    <h1 class="col-span-5 text-xl md:text-2xl font-bold text-gray-900 text-center">Menu Akademik</h1>
+
+    <!-- KANAN: Dummy spacer untuk keseimbangan -->
+    <div></div>
+  </div>
+</header>
+
+<main class="bg-gray-50/50 flex-grow">
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-gray-800">Pilih Layanan</h2>
+      <p class="mt-2 text-lg text-gray-600">Pilih salah satu layanan akademik di bawah ini untuk melanjutkan.</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      <a href="{% url 'menu_absensi' %}" class="group block text-center bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-500 to-[#039f18] text-white shadow-lg mb-5">
+          <i class="fas fa-calendar-check text-4xl transition-transform duration-300 group-hover:scale-110"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900">Absensi</h3>
+        <p class="mt-1 text-sm text-gray-500">Catat dan lihat riwayat kehadiran.</p>
+      </a>
+
+      <a href="{% url 'pilih_kelas_perkembangan' %}" class="group block text-center bg-white rounded-xl shadow-lg p-8 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+        <div class="flex items-center justify-center w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-500 to-[#039f18] text-white shadow-lg mb-5">
+          <i class="fas fa-child text-4xl transition-transform duration-300 group-hover:scale-110"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900">Perkembangan Anak</h3>
+        <p class="mt-1 text-sm text-gray-500">Pantau pencapaian dan penilaian.</p>
+      </a>
+    </div>
+  </div>
+</main>
+{% endblock %}
